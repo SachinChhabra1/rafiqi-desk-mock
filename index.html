@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RafiQi — page mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --paper:#f3efe6; --card:#fbf8f3; --ink:#1e1a16; --muted:#5c564e; --line:#e3d8c8; --clay:#b8431f; --on:#fff7f2; --loss:#8e2f28; --leaf:#1f4d3a; --wash:#e7e0d4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:Outfit,sans-serif; }
+  h1,h2 { font-family:Newsreader,Georgia,serif; font-weight:500; text-wrap:balance; margin:0; }
+  button { font:inherit; cursor:pointer; }
+  .wrap { max-width:72rem; margin:0 auto; padding:1rem 1rem 6rem; }
+  header { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+  .brand { font-family:Newsreader,serif; font-size:1.25rem; }
+  .quiet { color:var(--muted); font-size:.9rem; }
+  nav { display:flex; gap:.25rem; }
+  nav button { min-height:2.75rem; border:0; background:transparent; color:var(--muted); border-radius:999px; padding:0 1rem; }
+  nav button.on { background:var(--ink); color:var(--paper); }
+  .mast { border-bottom:1px solid var(--line); padding:1.5rem 0; }
+  .row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1.5rem; }
+  .goal { font-family:Newsreader,serif; font-size:3.4rem; line-height:1; font-variant-numeric:tabular-nums; }
+  .behind { font-family:Newsreader,serif; font-size:1.6rem; color:var(--loss); }
+  details { margin-top:1rem; max-width:40rem; }
+  summary { color:var(--muted); cursor:pointer; }
+  .grid { display:grid; gap:1rem; margin-top:1.25rem; }
+  @media (min-width:900px) { .grid { grid-template-columns:1.2fr .8fr; } }
+  .map { position:relative; min-height:24rem; border:1px solid var(--line); border-radius:1.25rem; background:var(--card); overflow:hidden; }
+  .map.old { background:var(--wash); }
+  .gridlines { position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:3rem 3rem; opacity:.7; }
+  .pin { position:absolute; transform:translate(-50%,-50%); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:.4rem .75rem; text-align:left; min-height:2.75rem; }
+  .pin.on { border-color:var(--clay); }
+  .pin small { display:block; }
+  .loss { color:var(--loss); } .leaf { color:var(--leaf); }
+  .card { border:1px solid var(--line); border-radius:1.25rem; background:var(--card); padding:1.25rem; }
+  .approve { margin-top:1.25rem; width:100%; min-height:3.5rem; border:0; border-radius:1.25rem; background:var(--clay); color:var(--on); text-align:left; padding:.75rem 1rem; font-weight:500; }
+  .approve:disabled { opacity:.7; }
+  .miss { background:var(--wash); }
+  .steps { display:flex; gap:.5rem; list-style:none; padding:0; margin:1rem 0 0; }
+  .steps li { flex:1; font-size:.75rem; color:var(--muted); }
+  .steps i { display:block; height:4px; border-radius:99px; background:var(--line); margin-bottom:.4rem; }
+  .steps .now { color:var(--ink); font-weight:500; }
+  .steps .done i { background:var(--ink); }
+  .linkish { background:none; border:0; color:var(--muted); text-decoration:underline; text-underline-offset:4px; padding:0; margin-top:1rem; }
+  @media (max-width:899px) {
+    nav { display:none; }
+    .tab { position:fixed; left:0; right:0; bottom:0; display:flex; background:var(--card); border-top:1px solid var(--line); }
+    .tab button { flex:1; min-height:3.5rem; border:0; background:transparent; color:var(--muted); }
+    .tab button.on { color:var(--ink); font-weight:500; }
+  }
+  @media (min-width:900px) { .tab { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><span class="brand">RafiQi</span> <span class="quiet">December · design sample</span></div>
+    <nav id="nav"></nav>
+  </header>
+  <section class="mast">
+    <p class="quiet">Same figure on every page. Not worked out again here.</p>
+    <div class="row">
+      <div><p class="quiet">EBITDA goal for December</p><p class="goal">−₹18.4 lakh</p></div>
+      <div><p class="behind">Behind ₹12.8 lakh</p><p class="quiet">Landing −₹31.2 lakh. The sign stays. A loss is not shown as a profit.</p></div>
+    </div>
+    <details><summary>How the lakh is worked out</summary>
+      <p>Finance's figure: −₹22 lakh. Drivers this month moved it by +₹3.6 lakh. Goal: −₹18.4 lakh.</p>
+      <p>Landing −₹31.2 lakh is Inside Nia's month-end figure. Not worked out again here. Behind by ₹12.8 lakh.</p>
+    </details>
+    <button class="linkish" id="feed" type="button"></button>
+  </section>
+  <div id="app"></div>
+</div>
+<nav class="tab" id="tab"></nav>
+<script>
+const pages = ["map","moves","missions","misses"];
+const labels = {map:"Map", moves:"Moves", missions:"Missions", misses:"Misses"};
+let page = "map", old = false, open = "deshraj", approved = new Set();
+const studios = [
+  {id:"whitefield", name:"Whitefield", theatre:"Wellington", contracted:120, occupied:98, top:"22%", left:"68%"},
+  {id:"hsr", name:"HSR", theatre:"Wellington", contracted:60, occupied:60, top:"46%", left:"78%"},
+  {id:"deshraj", name:"Deshraj", theatre:"Rajputana", contracted:80, occupied:52, top:"58%", left:"28%"},
+  {id:"sitapura", name:"Sitapura", theatre:"Rajputana", contracted:40, occupied:31, top:"30%", left:"22%"}
+];
+const target = n => Math.floor((n*95+99)/100);
+const short = s => Math.max(0, target(s.contracted)-s.occupied);
+const moves = [
+  {id:"ads-deshraj", studio:"deshraj", title:"Ads near Deshraj", owner:"D2M sales", people:7, month:"₹3,794", after:"₹29,400", tool:"Sends the ad. Ads Manager writes the spend. WhatsApp writes the chats.", btn:"Approve. About 7 move-ins, ₹3,794 this month. Sends the ad.", steps:["Approved","Ad live","Chats in","Asked","Moved in"]},
+  {id:"ads-whitefield", studio:"whitefield", title:"Ads near Whitefield", owner:"D2M sales", people:5, month:"₹2,710", after:"₹21,000", tool:"Sends the ad. Ads Manager writes the spend. WhatsApp writes the chats.", btn:"Approve. About 5 move-ins, ₹2,710 this month. Sends the ad.", steps:["Approved","Ad live","Chats in","Asked","Moved in"]},
+  {id:"employers", studio:"sitapura", title:"Call employers near Sitapura", owner:"Enterprise sales", people:2, month:"₹0", after:"₹8,400", tool:"Sends the list. The call log writes the calls. No one taps Started.", btn:"Approve. About 2 Nests, ₹0 this month. Sends the list.", steps:["Approved","List sent","Calls made","Asked","Moved in"]},
+  {id:"invites", studio:null, title:"Members invite friends", dropped:true, line:"The last round brought nobody in 9 days, against about 5 promised. At the end until a move-in is tied to a link."}
+];
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&","<":"<",">":">"}[c]));}
+function draw(){
+  document.getElementById("feed").textContent = old ? "Occupancy is old, from 27 July. The map will not rank. Show the live map." : "See this page if the occupancy feed is old.";
+  for (const id of ["nav","tab"]) {
+    document.getElementById(id).innerHTML = pages.map(p=>`<button type="button" data-page="${p}" class="${p===page?"on":""}">${labels[p]}</button>`).join("");
+  }
+  const root = document.getElementById("app");
+  if (page==="map") root.innerHTML = mapPage();
+  else if (page==="moves") root.innerHTML = movesPage();
+  else if (page==="missions") root.innerHTML = missionsPage();
+  else root.innerHTML = missesPage();
+  root.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{page=b.dataset.page;draw();});
+  document.querySelectorAll("#nav [data-page], #tab [data-page]").forEach(b=>b.onclick=()=>{page=b.dataset.page;draw();});
+  root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{open=b.dataset.open;draw();});
+  root.querySelectorAll("[data-yes]").forEach(b=>b.onclick=()=>{approved.add(b.dataset.yes);draw();});
+}
+document.getElementById("feed").onclick=()=>{old=!old;draw();};
+function mapPage(){
+  const pins = old ? `<p style="position:absolute;left:1rem;right:1rem;bottom:1rem;background:var(--card);padding:1rem">Occupancy was last attested on 27 July. Self Drive will not rank. This is a miss, not a number from July wearing today's date.</p>`
+    : studios.map(s=>{const g=short(s);return `<button class="pin ${s.id===open?"on":""}" data-open="${s.id}" style="top:${s.top};left:${s.left}"><b>${s.name}</b><small class="${g?"loss":"leaf"}">${g?g+" short":"At 95%"}</small></button>`;}).join("");
+  return `<h1 style="font-size:2rem;margin-top:1.5rem">47 Nests short of 95%</h1>
+    <p class="quiet">The pin is the move. The pace is in the working.</p>
+    <details><summary>How 47 is worked out</summary><p>300 contracted Nests. 95% Studio by Studio, rounded up, is 285. 241 occupied. Still needed: 47. A full Studio does not fill an empty one. Move-ins so far: 19. Needed 5 a day. Doing 1. At this pace, about 36 short.</p></details>
+    <div class="grid">${old?"":""}<div class="map ${old?"old":""}"><div class="gridlines"></div><span class="quiet" style="position:absolute;left:1rem;top:1rem;letter-spacing:.12em">RAJPUTANA</span><span class="quiet" style="position:absolute;right:1rem;top:1rem;letter-spacing:.12em">WELLINGTON</span>${pins}</div>${old?"":decision()}</div>`;
+}
+function decision(){
+  const s = studios.find(x=>x.id===open);
+  const m = moves.find(x=>x.studio===s.id);
+  const g = short(s);
+  if (!m || !g) return `<aside class="card"><p class="quiet">${s.theatre}</p><h2>${s.name} is not a move</h2><p>${s.occupied} of ${s.contracted} Nests are filled. 95%, rounded up, is ${target(s.contracted)}. A full Studio does not make up for an empty one.</p></aside>`;
+  const yes = approved.has(m.id);
+  return `<aside class="card"><p class="quiet">${s.theatre} · ${g} of ${s.contracted} still to fill</p><h2 style="font-size:1.7rem">${m.title}</h2><p>${m.tool}</p><p style="font-family:Newsreader,serif;font-size:1.4rem">${m.month} this month</p><p class="quiet">${m.after} each full month after. Owner: ${m.owner}.</p><details><summary>The promise, line by line</summary><p>${m.people} people, a guess. They arrive in about 7 days, so they earn 4 of 31 days. ${m.people} × ₹4,200 CM a month = ${m.after} a month. This month: ${m.month}.</p></details><button class="approve" data-yes="${m.id}" ${yes?"disabled":""}>${yes?"Approved. The mission is raised and the tool is armed.":m.btn}</button></aside>`;
+}
+function movesPage(){
+  if (old) return `<h1 style="font-size:2rem;margin-top:1.5rem">Ranked by EBITDA this month</h1><p class="card miss">Not ranked. The occupancy read is from 27 July, so these guesses are not a plan.</p>`;
+  const rows = moves.map((m,i)=>{
+    if (m.dropped) return `<li class="card miss"><h2>${i+1}. ${m.title}</h2><p>${m.line}</p></li>`;
+    const yes = approved.has(m.id);
+    return `<li class="card"><div class="row"><h2>${i+1}. ${m.title}</h2><span>${m.month}</span></div><p class="quiet">${m.owner}. ${m.tool}</p><button class="approve" data-yes="${m.id}" ${yes?"disabled":""}>${yes?"Approved. Mission raised.":m.btn}</button></li>`;
+  }).join("");
+  return `<h1 style="font-size:2rem;margin-top:1.5rem">Ranked by EBITDA this month</h1><p class="quiet">The map chose the Studios. This list only orders those moves.</p><ol style="list-style:none;padding:0;display:flex;flex-direction:column;gap:.75rem">${rows}</ol>`;
+}
+function missionsPage(){
+  const live = `<article class="card"><div class="row"><h2>Ads near Whitefield</h2><span class="quiet">Whitefield</span></div><p class="quiet">D2M sales</p><ol class="steps">${["Approved","Ad live","Chats in","Asked","Moved in"].map((l,i)=>`<li class="${i<=4?"done":""} ${i===4?"now":""}"><i></i>${l}</li>`).join("")}</ol><p>2 move-ins since 15 Dec, tied to this ad.</p></article>`;
+  const raised = moves.filter(m=>approved.has(m.id)&&!m.dropped).map(m=>`<article class="card"><h2>${m.title}</h2><p class="quiet">${m.owner}</p><ol class="steps">${m.steps.map((l,i)=>`<li class="${i<=1?"done":""} ${i===1?"now":""}"><i></i>${l}</li>`).join("")}</ol><p>Approved just now. The tool is armed. The next step waits on its feed, not on a tap.</p></article>`).join("");
+  return `<h1 style="font-size:2rem;margin-top:1.5rem">Missions</h1><p class="quiet">A step moves when a tool writes a row. There is no Started button.</p><div style="display:flex;flex-direction:column;gap:1rem;margin-top:1rem">${live}${raised||"<p class='quiet'>Approve a move on the map and it lands here, already past Raised.</p>"}</div>`;
+}
+function missesPage(){
+  const occ = old ? `<li class="card"><h2>Occupancy is not attested</h2><p>Last row is 27 July. Self Drive is not ranking.</p><p class="quiet">Owner: Command Center</p></li>` : "";
+  return `<h1 style="font-size:2rem;margin-top:1.5rem">Misses</h1><p class="quiet">Only what did not close. An empty list would mean the loops are armed, not that the month is won.</p><ul style="list-style:none;padding:0">${occ}<li class="card"><h2>Members invite friends has no promised result</h2><p>Approved on 12 Dec with no people, no step, and no rupees saved. Learning will skip it. The yes should have been refused.</p><p class="quiet">Owner: Command Center</p></li></ul>`;
+}
+draw();
+</script>
+</body>
+</html>
